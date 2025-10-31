@@ -2,70 +2,70 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function App() {
-    const [pacientes, setPacientes] = useState([]);
-    const [nuevoPaciente, setNuevoPaciente] = useState({
+    const [citas, setCitas] = useState([]);
+    const [nuevaCita, setNuevaCita] = useState({
         nombre: '',
-        telefono: '',
-        tratamiento: '',
-        observaciones: ''
+        modelo: '',
+        servicio: '',
+        fecha: ''
     });
 
     useEffect(() => {
-        fetchPacientes();
+        fetchCitas();
     }, []);
 
-    const fetchPacientes = async () => {
-        const response = await axios.get('http://localhost:5002/pacientes');
-        setPacientes(response.data);
+    const fetchCitas = async () => {
+        const response = await axios.get('http://localhost:5001/citas');
+        setCitas(response.data);
     };
 
-    const agregarPaciente = async () => {
-        await axios.post('http://localhost:5002/pacientes', nuevoPaciente);
-        setNuevoPaciente({ nombre: '', telefono: '', tratamiento: '', observaciones: '' });
-        fetchPacientes();
+    const agregarCita = async () => {
+        await axios.post('http://localhost:5001/citas', nuevaCita);
+        setNuevaCita({ nombre: '', modelo: '', servicio: '', fecha: '' });
+        fetchCitas();
     };
 
     return (
         <div style={{ padding: '20px' }}>
-            <h1>Sonrisa Perfecta - Gestión de Pacientes</h1>
+            <h1>Moto Rápida - Sistema de Citas</h1>
             
             <div style={{ marginBottom: '20px' }}>
-                <h2>Registrar Nuevo Paciente</h2>
+                <h2>Agendar Nueva Cita</h2>
                 <input
                     type="text"
-                    placeholder="Nombre completo"
-                    value={nuevoPaciente.nombre}
-                    onChange={(e) => setNuevoPaciente({...nuevoPaciente, nombre: e.target.value})}
-                />
-                <input
-                    type="text"
-                    placeholder="Teléfono de contacto"
-                    value={nuevoPaciente.telefono}
-                    onChange={(e) => setNuevoPaciente({...nuevoPaciente, telefono: e.target.value})}
+                    placeholder="Nombre del cliente"
+                    value={nuevaCita.nombre}
+                    onChange={(e) => setNuevaCita({...nuevaCita, nombre: e.target.value})}
                 />
                 <input
                     type="text"
-                    placeholder="Tratamiento requerido"
-                    value={nuevoPaciente.tratamiento}
-                    onChange={(e) => setNuevoPaciente({...nuevoPaciente, tratamiento: e.target.value})}
+                    placeholder="Modelo de moto"
+                    value={nuevaCita.modelo}
+                    onChange={(e) => setNuevaCita({...nuevaCita, modelo: e.target.value})}
                 />
-                <textarea
-                    placeholder="Observaciones adicionales"
-                    value={nuevoPaciente.observaciones}
-                    onChange={(e) => setNuevoPaciente({...nuevoPaciente, observaciones: e.target.value})}
+                <input
+                    type="text"
+                    placeholder="Servicio solicitado"
+                    value={nuevaCita.servicio}
+                    onChange={(e) => setNuevaCita({...nuevaCita, servicio: e.target.value})}
                 />
-                <button onClick={agregarPaciente}>Registrar Paciente</button>
+                <input
+                    type="date"
+                    value={nuevaCita.fecha}
+                    onChange={(e) => setNuevaCita({...nuevaCita, fecha: e.target.value})}
+                />
+                <button onClick={agregarCita}>Agendar Cita</button>
             </div>
 
             <div>
-                <h2>Pacientes Registrados</h2>
+                <h2>Citas Programadas</h2>
                 <ul>
-                    {pacientes.map((paciente) => (
-                        <li key={paciente.id} style={{ border: '1px solid #ccc', margin: '10px', padding: '10px' }}>
-                            <strong>Paciente:</strong> {paciente.nombre} <br/>
-                            <strong>Teléfono:</strong> {paciente.telefono} <br/>
-                            <strong>Tratamiento:</strong> {paciente.tratamiento} <br/>
-                            <strong>Observaciones:</strong> {paciente.observaciones}
+                    {citas.map((cita) => (
+                        <li key={cita.id} style={{ border: '1px solid #ccc', margin: '10px', padding: '10px' }}>
+                            <strong>Cliente:</strong> {cita.nombre} <br/>
+                            <strong>Moto:</strong> {cita.modelo} <br/>
+                            <strong>Servicio:</strong> {cita.servicio} <br/>
+                            <strong>Fecha:</strong> {cita.fecha}
                         </li>
                     ))}
                 </ul>
